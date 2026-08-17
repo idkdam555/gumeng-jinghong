@@ -30,9 +30,22 @@ npm run smoke
 
 ## 一键部署到公网（微信可转发链接）
 
-本项目是「前端 + Node 后端」单体，含 WebSocket，需部署到支持 Node 的平台。以下以 **Render**（免费）为例，部署后即得一个 `https://xxx.onrender.com` 公网地址，转发微信即可跨设备游玩。
+本项目是「前端 + Node 后端」单体，含 WebSocket，需部署到支持 Node 的平台。以下推荐 **Koyeb**（免费、通常无需信用卡）和 **Render**（免费，但新账号需绑卡验证）。
 
-### Render
+### Koyeb（推荐 · 免绑卡）
+
+1. 打开 https://www.koyeb.com/ 注册（可直接用 GitHub 账号登录）。
+2. 创建新 App → 选择 **Deploy from GitHub** → 授权后选中 `gumeng-jinghong` 仓库。
+3. 配置：
+   - Builder / Runtime：自动识别为 **Node.js**
+   - Start command：`npm start`
+   - Plan：选 **Free**（每月 $5.50 免费额度，足够跑本服务）
+   - Region：选离你最近的（如 `Singapore` 或 `Frankfurt`）
+4. 点 **Deploy**，等待几分钟变成 healthy，即可获得 `https://xxx.koyeb.app/` 公网链接，转发微信即可跨设备游玩。
+
+### Render（需信用卡验证）
+
+> 注意：Render 目前对新账号要求先绑定信用卡（仅 1 美元临时预授权，免费计划不扣费）。如果你不想绑卡，请直接用上面的 Koyeb。
 
 1. 把 `gumeng-jinghong` 整个文件夹推到你的 GitHub 仓库。
 2. 打开 https://render.com → New → Web Service → 关联仓库。
