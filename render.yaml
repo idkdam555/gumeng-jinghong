@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: gumeng-jinghong
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        sync: false

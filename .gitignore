@@ -1,0 +1,6 @@
+node_modules/
+inst.log
+inst_mirror.log
+install.log
+npm-debug.log*
+.DS_Store

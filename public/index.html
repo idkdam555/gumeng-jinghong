@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>故梦惊鸿 · 网页剧本杀</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <!-- 大厅 -->
+  <section id="lobby" class="lobby">
+    <div class="lobby-card">
+      <h1 class="title">故梦惊鸿</h1>
+      <p class="subtitle">民国三十一年 · 秋 · 上海法租界 · 宋公馆</p>
+      <p class="desc">一九四三，夜宴笙歌，画室惊变。六位宾客，各藏秘密；一桩命案，真相几许。<br/>建一局，邀挚友，共赴这场民国悬疑。</p>
+      <div class="field">
+        <input id="nameInput" maxlength="12" placeholder="你的昵称" />
+      </div>
+      <div class="lobby-actions">
+        <button id="createBtn" class="btn btn-primary">创建房间</button>
+      </div>
+      <div class="join-row">
+        <input id="codeInput" maxlength="5" placeholder="房间号" />
+        <button id="joinBtn" class="btn">加入</button>
+      </div>
+      <p id="lobbyMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section id="game" class="game hidden">
+    <header class="topbar">
+      <div class="brand">故梦惊鸿</div>
+      <div class="room-info">房间 <b id="roomCode">-----</b> · <span id="phaseName">—</span> <span id="phaseDur" class="dur"></span></div>
+      <div class="me">你是：<b id="meRole">—</b> <span id="hostBadge" class="badge hidden">房主</span></div>
+    </header>
+
+    <div id="hostbar" class="hostbar hidden">
+      <button id="advanceBtn" class="btn btn-primary">下一幕 ▸</button>
+      <button id="revealBtn" class="btn btn-danger hidden">公布真相</button>
+    </div>
+
+    <div class="board">
+      <!-- 左：角色与剧本 -->
+      <div class="col col-left">
+        <div class="card" id="roleCard">
+          <h3>角色卡</h3>
+          <div id="roleBody" class="role-body"><p class="hint">等待开局分配角色…</p></div>
+        </div>
+        <div class="card" id="bookCard">
+          <h3>我的剧本</h3>
+          <div id="bookBody" class="book-body"><p class="hint">开局后可见</p></div>
+        </div>
+        <div class="card hidden" id="privateCard">
+          <h3>我的专属线索 <span class="tag">私密</span></h3>
+          <div id="privateBody"></div>
+        </div>
+      </div>
+
+      <!-- 中：DM 旁白 + 线索墙 + 聊天 -->
+      <div class="col col-center">
+        <div class="card">
+          <h3>主持人 · 旁白</h3>
+          <div id="dmText" class="dm-text"></div>
+          <div id="deathReport" class="death-report hidden"></div>
+        </div>
+        <div class="card">
+          <h3>公共线索墙</h3>
+          <div id="clueWall" class="clue-wall"><p class="hint">尚无线索。进入搜证阶段后可点击搜证。</p></div>
+          <div id="searchArea" class="search-area hidden"></div>
+        </div>
+        <div class="card chat-card">
+          <h3>交流</h3>
+          <div class="chat-mode">
+            <label><input type="radio" name="chatMode" value="public" checked /> 公聊</label>
+            <label id="privateModeLabel" class="hidden"><input type="radio" name="chatMode" value="private" /> 私聊</label>
+            <select id="chatTarget" class="hidden"></select>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <div class="chat-input">
+            <input id="chatInput" maxlength="500" placeholder="说点什么…" />
+            <button id="chatSend" class="btn">发送</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：投票 + 问主持 + 玩家 -->
+      <div class="col col-right">
+        <div class="card hidden" id="voteCard">
+          <h3>指认凶手</h3>
+          <div id="voteList" class="vote-list"></div>
+          <button id="voteBtn" class="btn btn-primary">提交投票</button>
+          <p id="voteStat" class="msg"></p>
+        </div>
+        <div class="card">
+          <h3>问主持人</h3>
+          <div id="dmReply" class="dm-reply hint">可向主持人提问（如接入 AI 则为智能回答）。</div>
+          <div class="chat-input">
+            <input id="dmInput" maxlength="300" placeholder="向主持人提问…" />
+            <button id="dmAsk" class="btn">问</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>宾客 (<span id="playerCount">0</span>)</h3>
+          <ul id="playerList" class="player-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 复盘弹层 -->
+    <div id="revealOverlay" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2>终章 · 真相</h2>
+        <div id="revealTally" class="tally"></div>
+        <div id="revealText" class="reveal-text"></div>
+        <button id="revealClose" class="btn">合上剧本</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
